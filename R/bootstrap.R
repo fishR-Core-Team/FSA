@@ -79,6 +79,7 @@ confint.boot <- function(object,parm=NULL,
                          type=c("bca","norm","basic","perc"),
                          plot=FALSE,err.col="black",err.lwd=2,
                          rows=NULL,cols=NULL,...) {
+  conf.level <- level  # 'level' defaults to 'conf.level'
   type <- match.arg(type)
   iCheckConfLevel(conf.level)
   if (is.null(parm)) parm <- colnames(object$t)
@@ -221,6 +222,7 @@ confint.nlsBoot <- function(object,parm=NULL,
                             level=conf.level,conf.level=0.95,
                             plot=FALSE,err.col="black",err.lwd=2,
                             rows=NULL,cols=NULL,...) {
+  conf.level <- level  # 'level' defaults to 'conf.level'
   iCIBoot(object$coefboot,parm,conf.level,plot,err.col,err.lwd,rows,cols,...)
 }
 

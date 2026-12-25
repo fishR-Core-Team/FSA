@@ -321,6 +321,7 @@ confint.mrClosed1 <- function(object,parm=NULL,level=conf.level,conf.level=0.95,
                               bin.type=c("wilson","exact","asymptotic"),
                               poi.type=c("exact","daly","byar","asymptotic"),
                               incl.all=TRUE,verbose=FALSE,...) {
+  conf.level <- level  # 'level' defaults to 'conf.level'
   # Initial checks
   type <- match.arg(type)
   bin.type <- match.arg(bin.type)
@@ -535,6 +536,7 @@ confint.mrClosed2 <- function(object,parm=NULL,level=conf.level,conf.level=0.95,
                               type=c("suggested","normal","Poisson"),
                               poi.type=c("exact","daly","byar","asymptotic"),
                               verbose=FALSE,...) {
+  conf.level <- level  # 'level' defaults to 'conf.level'
   # Initial Checks
   type <- match.arg(type)
   ## This is needed so that only one poisson type is used

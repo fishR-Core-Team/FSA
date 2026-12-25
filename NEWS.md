@@ -1,4 +1,5 @@
 # FSA 0.10.2.9000
+* `confint()` for `boot`, `chapmanRobson`, `depletion`, `mrClosed1`, `mrClosed2`, and `nlsBoot` objects: Fixed a bug where `level=` was ignored.
 
 # FSA 0.10.2
 * Updated `readme.md` to actually point to the development version on GitHub.
