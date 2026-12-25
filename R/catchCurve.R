@@ -292,10 +292,11 @@ anova.catchCurve <- function(object,...) {
 confint.catchCurve <- function(object,parm=c("all","both","Z","A","lm"),
                                level=conf.level,conf.level=0.95,
                                as.df=FALSE,incl.est=FALSE,...) {
+  conf.level <- level  # 'level' defaults to 'conf.level'
   parm <- match.arg(parm)
   ## Check on conf.level
   iCheckConfLevel(conf.level) 
-  ci <- stats::confint(object$lm,conf.level=level,...)
+  ci <- stats::confint(object$lm,level=conf.level,...)
   if (parm=="lm") {
     # matrix of all possible results
     resm <- ci

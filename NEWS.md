@@ -1,4 +1,5 @@
 # FSA 0.10.2.9000
+* `confint()` for `catchCurve()`: Fixed a bug where `conf.level=` and `level=` were ignored, such that a 95% interval was returned with a column label showing the requested level.
 
 # FSA 0.10.2
 * Updated `readme.md` to actually point to the development version on GitHub.

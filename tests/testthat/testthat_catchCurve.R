@@ -566,3 +566,17 @@ test_that("catchCurve() and chapmanRobson() match results from fishmethods packa
                round(fm$Estimate[fm$Method=="Chapman-Robson CB" & fm$Parameter=="Z"],3))
   #expect_equal(round(scr2["Z","Std. Error"],3),round(fm$SE[fm$Method=="Chapman-Robson CB" & fm$Parameter=="Z"]),3)
 })
+
+test_that("confint.catchCurve() uses conf.level= and level=",{
+  df <- data.frame(age=2:8,ct=c(120,80,55,30,18,9,4))
+  cc <- catchCurve(ct~age,data=df)
+  lmci <- stats::confint(lm(log(ct)~age,data=df),level=0.5)
+  expect_equal(unname(confint(cc,parm="Z",conf.level=0.5)[1,]),
+               unname(-lmci[2,2:1]))
+  expect_equal(unname(confint(cc,parm="A",conf.level=0.5)[1,]),
+               unname(100*(1-exp(lmci[2,2:1]))))
+  expect_equal(unname(confint(cc,parm="lm",conf.level=0.5)),unname(lmci))
+  for (parm in c("all","both","Z","A","lm"))
+    expect_equal(confint(cc,parm=parm,level=0.5),
+                 confint(cc,parm=parm,conf.level=0.5))
+})
