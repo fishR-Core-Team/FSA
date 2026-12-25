@@ -292,6 +292,7 @@ anova.catchCurve <- function(object,...) {
 confint.catchCurve <- function(object,parm=c("all","both","Z","A","lm"),
                                level=conf.level,conf.level=0.95,
                                as.df=FALSE,incl.est=FALSE,...) {
+  conf.level <- level  # 'level' defaults to 'conf.level'
   parm <- match.arg(parm)
   ## Check on conf.level
   iCheckConfLevel(conf.level) 
