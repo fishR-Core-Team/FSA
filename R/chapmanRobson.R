@@ -284,6 +284,7 @@ coef.chapmanRobson <- function(object,parm=c("all","both","Z","S"),as.df=FALSE,.
 confint.chapmanRobson <- function(object,parm=c("all","both","S","Z"),
                                   level=conf.level,conf.level=0.95,
                                   as.df=FALSE,incl.est=FALSE,...) {
+  conf.level <- level  # 'level' defaults to 'conf.level'
   parm <- match.arg(parm)
   ## Check on conf.level
   iCheckConfLevel(conf.level) 
