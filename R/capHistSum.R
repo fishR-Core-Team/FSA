@@ -140,11 +140,11 @@ iSumCHnum <- function(ch,k) {
 ## INTERNAL - 
 ##############################################################
 iSumCHnumPetersen <- function(cht) {
-  df <- data.frame(M=cht["10"]+cht["11"],
-                   n=cht["01"]+cht["11"],
-                   m=cht["11"])
-  rownames(df) <- NULL
-  df
+  # The frequency table only contains histories that were observed.
+  m <- sum(cht[names(cht)=="11"])
+  data.frame(M=sum(cht[names(cht)=="10"])+m,
+             n=sum(cht[names(cht)=="01"])+m,
+             m=m)
 }
 
 ##############################################################

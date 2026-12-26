@@ -272,6 +272,17 @@ test_that("capHistConvert() results",{
 
 
 ## Validate Results ----
+test_that("capHistSum() treats absent two-sample histories as zero counts",{
+  fish <- data.frame(first=c(1,1,0),second=c(1,1,1))
+  ch <- capHistSum(fish)
+  expect_equal(names(ch$caphist),c("01","11"))
+  expect_equal(ch$sum,data.frame(M=2,n=3,m=2))
+  expect_equal(capHistSum(fish[2:1])$sum,data.frame(M=3,n=2,m=2))
+
+  fish <- data.frame(first=c(1,1,0),second=c(0,0,1))
+  expect_equal(capHistSum(fish)$sum,data.frame(M=2,n=1,m=0))
+})
+
 test_that("capHistSum() results",{
   ## Simple two-sample test data
   ch <- capHistSum(d,cols2use=3:4)
