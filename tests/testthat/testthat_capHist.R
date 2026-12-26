@@ -284,7 +284,7 @@ test_that("capHistSum() results",{
   expect_equal(ch$caphist,as.table(c(1,1,1,1,1)),ignore_attr=TRUE)
   expect_equal(names(ch$caphist),c("010","011","100","101","110"))
   tmp <- data.frame(n=c(3,3,2),m=c(0,1,2),R=c(3,3,0),M=c(0,3,5),
-                    u=c(3,3,0),v=c(1,3,2),f=c(2,3,0))
+                    u=c(3,2,0),v=c(1,2,2),f=c(2,3,0))
   expect_equal(ch$sum,tmp)
   expect_identical(ch$methodB.top[upper.tri(ch$methodB.top)],c(1,1,1))
   expect_identical(ch$methodB.top[!upper.tri(ch$methodB.top)],
@@ -296,3 +296,10 @@ test_that("capHistSum() results",{
   expect_equal(ch$m.array,tmp,ignore_attr=TRUE)
 })  
 
+test_that("capHistSum() counts each fish once at its first and last capture",{
+  fish <- data.frame(first=c(1,1,0,0,0),second=c(1,0,1,0,0),
+                     third=c(0,1,1,1,0),fourth=c(0,1,0,0,1))
+  ch <- capHistSum(fish)
+  expect_equal(ch$sum$u,c(2,1,1,1))
+  expect_equal(ch$sum$v,c(0,1,2,2))
+})

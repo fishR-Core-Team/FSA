@@ -179,16 +179,12 @@ iGetVi <- function(chdf) {
   events <- ncol(chdf)
   vi <- numeric(events)
   for (i in seq_len(events)) {
-    if (i<(events-1)) {
+    if (i<events) {
       # captured in the ith event, get ch for all events after that
-      tmp1 <- chdf[chdf[,i]==1,(i+1):events]
+      tmp1 <- chdf[chdf[,i]==1,(i+1):events,drop=FALSE]
       # If rowSums==0 then it was not captured again
       tmpv <- table(rowSums(tmp1))
       vi[i] <- ifelse(any(names(tmpv)=="0"),tmpv["0"],0)
-    } else if (i==(events-1)) {
-      # handle second to last event which produces a vector (can't use rowSums)
-      tmp1 <- chdf[chdf[,i]==1,events]
-      vi[i] <- length(tmp1)
     } else {
       # handle last event ... vi is just ni
       vi[i] <- sum(chdf[,i])
@@ -204,12 +200,9 @@ iGetUi <- function(chdf) {
     if (i==1) {
       # handle first event, ui=ni
       ui[i] <- sum(chdf[,i])
-    } else if (i==2) {
-      tmp1 <- chdf[chdf[,i]==1,seq_len(i-1)]
-      ui[i] <- length(tmp1)
     } else {
       # captured in ith event, get ch for all events before that
-      tmp1 <- chdf[chdf[,i]==1,seq_len(i-1)]
+      tmp1 <- chdf[chdf[,i]==1,seq_len(i-1),drop=FALSE]
       # if rowSums==0 then it was not captured previously
       tmpu <- table(rowSums(tmp1))
       ui[i] <- ifelse(any(names(tmpu)=="0"),tmpu["0"],0)
