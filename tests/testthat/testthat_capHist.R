@@ -279,17 +279,29 @@ test_that("capHistSum() results",{
   expect_equal(names(ch$caphist),c("01","10","11"))
   expect_equal(ch$sum,data.frame(M=3,n=3,m=1))
   
+  ## Two-sample test data with one observation type missing
+  tmp <- data.frame(first=c(1,1,0),second=c(1,1,1))
+  ch <- capHistSum(tmp)
+  expect_equal(ch$caphist,as.table(c(1,2)),ignore_attr=TRUE)
+  expect_equal(names(ch$caphist),c("01","11"))
+  expect_equal(ch$sum,data.frame(M=2,n=3,m=2))
+
+  tmp <- data.frame(first=c(1,1,0,0),second=c(0,0,1,1))
+  ch <- capHistSum(tmp)
+  expect_equal(ch$caphist,as.table(c(2,2)),ignore_attr=TRUE)
+  expect_equal(names(ch$caphist),c("01","10"))
+  expect_equal(ch$sum,data.frame(M=2,n=2,m=0))
+  
   ## Simple three-sample test data
   ch <- capHistSum(d,cols2use=3:5)
   expect_equal(ch$caphist,as.table(c(1,1,1,1,1)),ignore_attr=TRUE)
   expect_equal(names(ch$caphist),c("010","011","100","101","110"))
   tmp <- data.frame(n=c(3,3,2),m=c(0,1,2),R=c(3,3,0),M=c(0,3,5),
-                    u=c(3,3,0),v=c(1,3,2),f=c(2,3,0))
+                    u=c(3,2,0),v=c(1,2,2),f=c(2,3,0))
   expect_equal(ch$sum,tmp)
   expect_identical(ch$methodB.top[upper.tri(ch$methodB.top)],c(1,1,1))
   expect_identical(ch$methodB.top[!upper.tri(ch$methodB.top)],
                    as.numeric(rep(NA,6)))
-  expect_equal(ch$sum,tmp)
   tmp <- matrix(c(0,3,3,3,1,2,3,3,2,0,2,0),nrow=4)
   expect_equal(ch$methodB.bot,tmp,ignore_attr=TRUE)
   tmp <- matrix(c(3,3,2,1,NA,NA,1,1,NA,1,2,2),nrow=3)
