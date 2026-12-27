@@ -1,9 +1,13 @@
 # FSA 0.10.2.9000
-* `confint.CatchCurve()`: Fixed so that `level=` and `conf.level=` work properly with `confint()` (i.e., must send `level=` and not `conf.level=` to `confint.lm()`) and together (i.e., must set `level=0.95` first and then `conf.level=level` in function definition). Added new relevant tests.
+* `confint.boot()`: Fixed so that `level=` and `conf.level=` work properly together (i.e., must set `level=0.95` first and then `conf.level=level` in function definition). Added new relevant tests. Addresses [#150](https://github.com/fishR-Core-Team/FSA/pull/150) and [#151](https://github.com/fishR-Core-Team/FSA/pull/151).
+* `confint.CatchCurve()`: Fixed so that `level=` and `conf.level=` work properly with `confint()` (i.e., must send `level=` and not `conf.level=` to `confint.lm()`) and together (i.e., must set `level=0.95` first and then `conf.level=level` in function definition). Added new relevant tests. Addresses [#150](https://github.com/fishR-Core-Team/FSA/pull/150) and [#151](https://github.com/fishR-Core-Team/FSA/pull/151).`
 * `confint.ChapmanRobson()`: Fixed same as described for `confint.CatchCurve()`.
 * `confint.depletion()`: Fixed same as described for `confint.CatchCurve()`.
 * `confint.mrClosed1()`: Fixed same as described for `confint.CatchCurve()`.
 * `confint.mrClosed2()`: Fixed same as described for `confint.CatchCurve()`.
+* `confint.nlsBoot()`: Fixed same as described for `confint.boot()`.
+* `predict.boot()`: Added `level=` argument to match other `predict()` generics. Made sure it worked with `conf.level=` as described for `confint.boot()`.
+* `predict.nlsBoot()`: Fixed same as described for `predict.boot()`.
 
 # FSA 0.10.2
 * Updated `readme.md` to actually point to the development version on GitHub.

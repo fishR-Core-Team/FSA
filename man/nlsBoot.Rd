@@ -11,8 +11,8 @@
 \method{confint}{nlsBoot}(
   object,
   parm = NULL,
-  level = conf.level,
-  conf.level = 0.95,
+  level = 0.95,
+  conf.level = level,
   plot = FALSE,
   err.col = "black",
   err.lwd = 2,
@@ -21,7 +21,7 @@
   ...
 )
 
-\method{predict}{nlsBoot}(object, FUN, conf.level = 0.95, digits = NULL, ...)
+\method{predict}{nlsBoot}(object, FUN, level = 0.95, conf.level = level, digits = NULL, ...)
 
 htest(object, ...)
 

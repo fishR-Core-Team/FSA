@@ -12,8 +12,8 @@
 \method{confint}{boot}(
   object,
   parm = NULL,
-  level = conf.level,
-  conf.level = 0.95,
+  level = 0.95,
+  conf.level = level,
   type = c("bca", "norm", "basic", "perc"),
   plot = FALSE,
   err.col = "black",
@@ -32,7 +32,7 @@
   ...
 )
 
-\method{predict}{boot}(object, FUN, conf.level = 0.95, digits = NULL, ...)
+\method{predict}{boot}(object, FUN, level = 0.95, conf.level = level, digits = NULL, ...)
 
 \method{hist}{boot}(
   x,

@@ -75,7 +75,7 @@
 #' @rdname boot
 #' @export
 confint.boot <- function(object,parm=NULL,
-                         level=conf.level,conf.level=0.95,
+                         level=0.95,conf.level=level,
                          type=c("bca","norm","basic","perc"),
                          plot=FALSE,err.col="black",err.lwd=2,
                          rows=NULL,cols=NULL,...) {
@@ -123,7 +123,8 @@ htest.boot <- function(object,parm=NULL,bo=0,
 
 #' @rdname boot
 #' @export
-predict.boot <- function(object,FUN,conf.level=0.95,digits=NULL,...) {
+predict.boot <- function(object,FUN,
+                         level=0.95,conf.level=level,digits=NULL,...) {
   iPredictBoot(object$t,FUN=FUN,MARGIN=1,conf.level=conf.level,
                digits=digits,...)
 }
@@ -218,7 +219,7 @@ hist.boot <- function(x,same.ylim=TRUE,ymax=NULL,
 #' @rdname nlsBoot
 #' @export
 confint.nlsBoot <- function(object,parm=NULL,
-                            level=conf.level,conf.level=0.95,
+                            level=0.95,conf.level=level,
                             plot=FALSE,err.col="black",err.lwd=2,
                             rows=NULL,cols=NULL,...) {
   iCIBoot(object$coefboot,parm,conf.level,plot,err.col,err.lwd,rows,cols,...)
@@ -226,7 +227,8 @@ confint.nlsBoot <- function(object,parm=NULL,
 
 #' @rdname nlsBoot
 #' @export
-predict.nlsBoot <- function(object,FUN,conf.level=0.95,digits=NULL,...) {
+predict.nlsBoot <- function(object,FUN,
+                            level=0.95,conf.level=level,digits=NULL,...) {
   iPredictBoot(object$coefboot,FUN=FUN,MARGIN=1,
                conf.level=conf.level,digits=digits,...)
 }
@@ -253,7 +255,7 @@ htest.nlsBoot <- function(object,parm=NULL,bo=0,
 ## INTERNAL FUNCTIONS
 ##############################################################
 ## ===========================================================
-## Confindence intervals from bootstrapped results
+## Confidence intervals from bootstrapped results
 ##   should work for bootCase and nlsboot results
 ## ===========================================================
 iCIBoot <- function(object,parm,conf.level,plot,err.col,err.lwd,rows,cols,...) {

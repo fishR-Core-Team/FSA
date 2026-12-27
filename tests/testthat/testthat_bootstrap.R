@@ -34,6 +34,10 @@ test_that("nlsBoot() methods messages",{
   expect_error(confint(nlsBoot1,c(-1,2)),"cannot be both positive and negative")
   expect_error(confint(nlsBoot1,conf.level=0),"must be between 0 and 1")
   expect_error(confint(nlsBoot1,conf.level=1),"must be between 0 and 1")
+  expect_error(confint(nlsBoot1,conf.level="R"),"must be numeric")
+  expect_error(confint(nlsBoot1,level=0),"must be between 0 and 1")
+  expect_error(confint(nlsBoot1,level=1),"must be between 0 and 1")
+  expect_error(confint(nlsBoot1,level="R"),"must be numeric")
   # testing htest()
   expect_error(htest(nlsBoot1,"derek"),"does not exist in")
   expect_error(htest(nlsBoot1,c("B1","derek")),"must be of length 1")
@@ -46,57 +50,45 @@ test_that("nlsBoot() methods messages",{
   expect_error(predict(nlsBoot1,fnx,derek=2),"unused argument")
   expect_error(predict(nlsBoot1,fnx,days=2,conf.level=0),"must be between 0 and 1")
   expect_error(predict(nlsBoot1,fnx,days=2,conf.level=1),"must be between 0 and 1")
+  expect_error(predict(nlsBoot1,fnx,days=2,conf.level="R"),"must be numeric")
+  expect_error(predict(nlsBoot1,fnx,days=2,level=0),"must be between 0 and 1")
+  expect_error(predict(nlsBoot1,fnx,days=2,level=1),"must be between 0 and 1")
+  expect_error(predict(nlsBoot1,fnx,days=2,level="R"),"must be numeric")
   expect_error(predict(nlsBoot1,fnx,days=2,digits=0),"must be positive")
 })
 
 test_that("Boot() methods messages",{
   # testing confint()
-  expect_error(confint(Boot1,"derek"),
-               "does not exist in")
-  expect_error(confint(Boot1,c("B1","derek")),
-               "does not exist in")
-  expect_error(confint(Boot1,4),
-               "exceeds number of columns")
-  expect_error(confint(Boot1,-4),
-               "exceeds number of columns")
-  expect_error(confint(Boot1,c(1,4)),
-               "exceeds number of columns")
-  expect_error(confint(Boot1,-c(1,4)),
-               "exceeds number of columns")
-  expect_error(confint(Boot1,c(-1,2)),
-               "cannot be both positive and negative")
-  expect_error(confint(Boot1,conf.level=0),
-               "must be between 0 and 1")
-  expect_error(confint(Boot1,conf.level=1),
-               "must be between 0 and 1")
-  expect_error(confint(Boot1,conf.level="R"),
-               "must be numeric")
+  expect_error(confint(Boot1,"derek"),"does not exist in")
+  expect_error(confint(Boot1,c("B1","derek")),"does not exist in")
+  expect_error(confint(Boot1,4),"exceeds number of columns")
+  expect_error(confint(Boot1,-4),"exceeds number of columns")
+  expect_error(confint(Boot1,c(1,4)),"exceeds number of columns")
+  expect_error(confint(Boot1,-c(1,4)),"exceeds number of columns")
+  expect_error(confint(Boot1,c(-1,2)),"cannot be both positive and negative")
+  expect_error(confint(Boot1,conf.level=0),"must be between 0 and 1")
+  expect_error(confint(Boot1,conf.level=1),"must be between 0 and 1")
+  expect_error(confint(Boot1,conf.level="R"),"must be numeric")
+  expect_error(confint(Boot1,level=0),"must be between 0 and 1")
+  expect_error(confint(Boot1,level=1),"must be between 0 and 1")
+  expect_error(confint(Boot1,level="R"),"must be numeric")
   # testing htest()
-  expect_error(htest(Boot1,"derek"),
-               "does not exist in")
-  expect_error(htest(Boot1,c("B1","derek")),
-               "must be of length 1")
-  expect_error(htest(Boot1,4),
-               "exceeds number of columns")
-  expect_error(htest(Boot1,-4),
-               "must be positive")
-  expect_error(htest(Boot1,c(1,4)),
-               "must be of length 1")
-  expect_error(htest(Boot1),
-               "must select a parameter")
+  expect_error(htest(Boot1,"derek"),"does not exist in")
+  expect_error(htest(Boot1,c("B1","derek")),"must be of length 1")
+  expect_error(htest(Boot1,4),"exceeds number of columns")
+  expect_error(htest(Boot1,-4),"must be positive")
+  expect_error(htest(Boot1,c(1,4)),"must be of length 1")
+  expect_error(htest(Boot1),"must select a parameter")
   # testing predict()
-  expect_error(predict(Boot1,1:7,days=2),
-               "is not a function")
-  expect_error(predict(Boot1,fnx,derek=2),
-               "unused argument")
-  expect_error(predict(Boot1,fnx,days=2,conf.level=0),
-               "must be between 0 and 1")
-  expect_error(predict(Boot1,fnx,days=2,conf.level=1),
-               "must be between 0 and 1")
-  expect_error(predict(Boot1,fnx,days=2,conf.level="R"),
-               "must be numeric")
-  expect_error(predict(Boot1,fnx,days=2,digits=0),
-               "must be positive")
+  expect_error(predict(Boot1,1:7,days=2),"is not a function")
+  expect_error(predict(Boot1,fnx,derek=2),"unused argument")
+  expect_error(predict(Boot1,fnx,days=2,conf.level=0),"must be between 0 and 1")
+  expect_error(predict(Boot1,fnx,days=2,conf.level=1),"must be between 0 and 1")
+  expect_error(predict(Boot1,fnx,days=2,conf.level="R"),"must be numeric")
+  expect_error(predict(Boot1,fnx,days=2,level=0),"must be between 0 and 1")
+  expect_error(predict(Boot1,fnx,days=2,level=1),"must be between 0 and 1")
+  expect_error(predict(Boot1,fnx,days=2,level="R"),"must be numeric")
+  expect_error(predict(Boot1,fnx,days=2,digits=0),"must be positive")
 })
 
 
@@ -124,6 +116,14 @@ test_that("nlsBoot() methods output types",{
   expect_equal(rownames(tmp),c("B1","B3"))
   expect_equal(nrow(tmp),2)
   expect_equal(ncol(tmp),2)
+  # confint levels and conf.levels, and labels
+  tmp1 <- confint(nlsBoot1)
+  tmp2 <- confint(nlsBoot1,level=0.5)
+  tmp3 <- confint(nlsBoot1,conf.level=0.5)
+  expect_equal(colnames(tmp2),c("50% LCI","50% UCI"))
+  expect_equal(colnames(tmp3),c("50% LCI","50% UCI"))
+  expect_identical(tmp2,tmp3)
+  expect_false(identical(tmp1,tmp2))
   # testing htest()
   tmp <- htest(nlsBoot1,"B1")
   expect_equal(class(tmp),c("matrix","array"))
@@ -162,6 +162,14 @@ test_that("nlsBoot() methods output types",{
   expect_equal(nrow(tmp),5)
   expect_equal(ncol(tmp),4)
   expect_equal(tmp[,"days"],1:5)
+  # predict levels and conf.levels, and labels
+  tmp1 <- predict(nlsBoot1,fnx,days=3)
+  tmp2 <- predict(nlsBoot1,fnx,days=3,level=0.5)
+  tmp3 <- predict(nlsBoot1,fnx,days=3,conf.level=0.5)
+  expect_equal(colnames(tmp2),c("days","Median","50% LCI","50% UCI"))
+  expect_equal(colnames(tmp3),c("days","Median","50% LCI","50% UCI"))
+  expect_identical(tmp2,tmp3)
+  expect_false(identical(tmp1,tmp2))
 })
 
 test_that("Boot() methods output types",{
@@ -187,6 +195,14 @@ test_that("Boot() methods output types",{
   expect_equal(rownames(tmp),c("B1","B3"))
   expect_equal(nrow(tmp),2)
   expect_equal(ncol(tmp),3)
+  # confint levels and conf.levels, and labels
+  tmp1 <- confint(Boot1)
+  tmp2 <- confint(Boot1,level=0.5)
+  tmp3 <- confint(Boot1,conf.level=0.5)
+  expect_equal(colnames(tmp2),c("Estimate","50% LCI","50% UCI"))
+  expect_equal(colnames(tmp3),c("Estimate","50% LCI","50% UCI"))
+  expect_identical(tmp2,tmp3)
+  expect_false(identical(tmp1,tmp2))
   # testing htest()
   tmp <- htest(Boot1,"B1")
   expect_equal(class(tmp),c("matrix","array"))
@@ -225,6 +241,14 @@ test_that("Boot() methods output types",{
   expect_equal(nrow(tmp),5)
   expect_equal(ncol(tmp),4)
   expect_equal(tmp[,"days"],1:5)
+  # predict levels and conf.levels, and labels
+  tmp1 <- predict(Boot1,fnx,days=3)
+  tmp2 <- predict(Boot1,fnx,days=3,level=0.5)
+  tmp3 <- predict(Boot1,fnx,days=3,conf.level=0.5)
+  expect_equal(colnames(tmp2),c("days","Median","50% LCI","50% UCI"))
+  expect_equal(colnames(tmp3),c("days","Median","50% LCI","50% UCI"))
+  expect_identical(tmp2,tmp3)
+  expect_false(identical(tmp1,tmp2))
 })
 
 
