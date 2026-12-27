@@ -41,8 +41,8 @@ catchCurve(x, ...)
 \method{confint}{catchCurve}(
   object,
   parm = c("all", "both", "Z", "A", "lm"),
-  level = conf.level,
-  conf.level = 0.95,
+  level = 0.95,
+  conf.level = level,
   as.df = FALSE,
   incl.est = FALSE,
   ...

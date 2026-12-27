@@ -43,8 +43,8 @@ depletion(catch, ...)
 \method{confint}{depletion}(
   object,
   parm = c("all", "both", "No", "q", "lm"),
-  level = conf.level,
-  conf.level = 0.95,
+  level = 0.95,
+  conf.level = level,
   incl.est = FALSE,
   as.df = FALSE,
   ...

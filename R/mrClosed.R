@@ -314,7 +314,7 @@ iMRCSingleVar <- function(object) {
 #===========================================================================
 #' @rdname mrClosed
 #' @export
-confint.mrClosed1 <- function(object,parm=NULL,level=conf.level,conf.level=0.95,
+confint.mrClosed1 <- function(object,parm=NULL,level=0.95,conf.level=level,
                               digits=0,
                               type=c("suggested","binomial","hypergeometric",
                                      "normal","Poisson"),
@@ -530,7 +530,7 @@ summary.mrClosed2 <- function(object,digits=0,verbose=FALSE,...) {
 #===========================================================================
 #' @rdname mrClosed
 #' @export
-confint.mrClosed2 <- function(object,parm=NULL,level=conf.level,conf.level=0.95,
+confint.mrClosed2 <- function(object,parm=NULL,level=0.95,conf.level=level,
                               digits=0,
                               type=c("suggested","normal","Poisson"),
                               poi.type=c("exact","daly","byar","asymptotic"),

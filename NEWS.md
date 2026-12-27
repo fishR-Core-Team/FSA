@@ -1,4 +1,9 @@
 # FSA 0.10.2.9000
+* `confint.CatchCurve()`: Fixed so that `level=` and `conf.level=` work properly with `confint()` (i.e., must send `level=` and not `conf.level=` to `confint.lm()`) and together (i.e., must set `level=0.95` first and then `conf.level=level` in function definition). Added new relevant tests.
+* `confint.ChapmanRobson()`: Fixed same as described for `confint.CatchCurve()`.
+* `confint.depletion()`: Fixed same as described for `confint.CatchCurve()`.
+* `confint.mrClosed1()`: Fixed same as described for `confint.CatchCurve()`.
+* `confint.mrClosed2()`: Fixed same as described for `confint.CatchCurve()`.
 
 # FSA 0.10.2
 * Updated `readme.md` to actually point to the development version on GitHub.

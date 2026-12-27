@@ -63,6 +63,12 @@ test_that("catchCurve() messages",{
                "must be between 0 and 1")
   expect_error(confint(cc,conf.level="R"),
                "must be numeric")
+  expect_error(confint(cc,level=0),
+               "must be between 0 and 1")
+  expect_error(confint(cc,level=1),
+               "must be between 0 and 1")
+  expect_error(confint(cc,level="R"),
+               "must be numeric")
   # bad args in summary
   expect_error(summary(cc,parm="derek"),
                "should be one of")
@@ -135,6 +141,12 @@ test_that("chapmanRobson errors and warnings",{
   expect_error(confint(cr,conf.level=1),
                "must be between 0 and 1")
   expect_error(confint(cr,conf.level="R"),
+               "must be numeric")
+  expect_error(confint(cr,level=0),
+               "must be between 0 and 1")
+  expect_error(confint(cr,level=1),
+               "must be between 0 and 1")
+  expect_error(confint(cr,level="R"),
                "must be numeric")
   # bad args in confint
   expect_error(plot(cr,ylim=c(3,7,10)),
@@ -243,6 +255,15 @@ test_that("catchCurve() outpute types",{
   expect_equal(ncol(ccA),3)
   expect_equal(rownames(ccA),c("(Intercept)","age.e"))
   expect_equal(colnames(ccA),c("Est","95% LCI","95% UCI"))
+  # confint levels and conf.levels, and labels
+  ccA1 <- confint(cc)
+  ccA2 <- confint(cc,level=0.5)
+  ccA3 <- confint(cc,conf.level=0.5)
+  expect_equal(colnames(ccA2),c("50% LCI","50% UCI"))
+  expect_equal(colnames(ccA3),c("50% LCI","50% UCI"))
+  expect_identical(ccA2,ccA3)
+  expect_false(identical(ccA1,ccA2))
+  
   # confint, unweighted using incl.est=TRUE with as.df=TRUE
   ccA <- confint(cc,incl.est=TRUE,as.df=TRUE)
   expect_true(is.data.frame(ccA))
@@ -260,6 +281,7 @@ test_that("catchCurve() outpute types",{
   expect_equal(ncol(ccA),6)
   expect_equal(names(ccA),c("(Intercept)","(Intercept)_LCI","(Intercept)_UCI",
                             "age.e","age.e_LCI","age.e_UCI"))
+  
   # confint, weighted
   cc2A <- confint(cc2)
   expect_equal(class(cc2A),c("matrix","array"))
@@ -282,6 +304,16 @@ test_that("catchCurve() outpute types",{
   expect_equal(ncol(cc2A),2)
   expect_equal(rownames(cc2A),c("(Intercept)","age.e"))
   expect_equal(colnames(cc2A),c("95% LCI","95% UCI"))
+  
+  # confint levels and conf.levels, and labels
+  cc2A1 <- confint(cc2)
+  cc2A2 <- confint(cc2,level=0.5)
+  cc2A3 <- confint(cc2,conf.level=0.5)
+  expect_equal(colnames(cc2A2),c("50% LCI","50% UCI"))
+  expect_equal(colnames(cc2A3),c("50% LCI","50% UCI"))
+  expect_identical(cc2A2,cc2A3)
+  expect_false(identical(cc2A1,cc2A2))
+  
   # summary
   cc2A <- summary(cc2)
   expect_equal(class(cc2A),c("matrix","array"))
@@ -372,6 +404,7 @@ test_that("chapmanRobson() output types",{
   expect_equal(nrow(crA),1)
   expect_equal(ncol(crA),2)
   expect_equal(names(crA),c("S","S_SE"))
+  
   # confint
   crA <- confint(cr)
   expect_equal(class(crA),c("matrix","array"))
@@ -414,6 +447,15 @@ test_that("chapmanRobson() output types",{
   expect_equal(ncol(crA),3)
   expect_equal(names(crA),c("S","S_LCI","S_UCI"))
   
+  # confint levels and conf.levels, and labels
+  crA1 <- confint(cr)
+  crA2 <- confint(cr,level=0.5)
+  crA3 <- confint(cr,conf.level=0.5)
+  expect_equal(colnames(crA2),c("50% LCI","50% UCI"))
+  expect_equal(colnames(crA3),c("50% LCI","50% UCI"))
+  expect_identical(crA2,crA3)
+  expect_false(identical(crA1,crA2))
+  
   expect_equal(class(cr1),"chapmanRobson")
   # coef
   crA <- coef(cr1)
@@ -439,6 +481,15 @@ test_that("chapmanRobson() output types",{
   expect_equal(colnames(crA),c("95% LCI","95% UCI"))
   expect_equal(class(cr1),"chapmanRobson")
   
+  # confint levels and conf.levels, and labels
+  cr1A1 <- confint(cr1)
+  cr1A2 <- confint(cr1,level=0.5)
+  cr1A3 <- confint(cr1,conf.level=0.5)
+  expect_equal(colnames(cr1A2),c("50% LCI","50% UCI"))
+  expect_equal(colnames(cr1A3),c("50% LCI","50% UCI"))
+  expect_identical(cr1A2,cr1A3)
+  expect_false(identical(cr1A1,cr1A2))
+  
   # coef
   crA <- coef(cr2)
   expect_true(is.vector(crA))
@@ -461,6 +512,15 @@ test_that("chapmanRobson() output types",{
   expect_equal(ncol(crA),2)
   expect_equal(rownames(crA),c("S","Z"))
   expect_equal(colnames(crA),c("95% LCI","95% UCI"))
+  
+  # confint levels and conf.levels, and labels
+  cr2A1 <- confint(cr2)
+  cr2A2 <- confint(cr2,level=0.5)
+  cr2A3 <- confint(cr2,conf.level=0.5)
+  expect_equal(colnames(cr2A2),c("50% LCI","50% UCI"))
+  expect_equal(colnames(cr2A3),c("50% LCI","50% UCI"))
+  expect_identical(cr2A2,cr2A3)
+  expect_false(identical(cr2A1,cr2A2))
 })
 
 test_that("catchCurve() and ChapmanRobson() handle NA values properly.",{

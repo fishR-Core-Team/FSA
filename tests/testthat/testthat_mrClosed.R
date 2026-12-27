@@ -49,6 +49,12 @@ test_that("mrClosed() Single Census messages",{
                "must be between 0 and 1")
   expect_error(confint(mr1,conf.level="R"),
                "must be numeric")
+  expect_error(confint(mr1,level=0),
+               "must be between 0 and 1")
+  expect_error(confint(mr1,level=1),
+               "must be between 0 and 1")
+  expect_error(confint(mr1,level="R"),
+               "must be numeric")
   expect_error(confint(mr1,type="derek"),
                "should be one of")
   expect_error(confint(mr1,type="binomial",bin.type="derek"),
@@ -223,6 +229,15 @@ test_that("mrClosed() Single Census output",{
   expect_equal(nrow(tmp),1)
   expect_equal(ncol(tmp),2)
   expect_equal(colnames(tmp),c("95% LCI","95% UCI"))
+  
+  # confint levels and conf.levels, and labels
+  tmp1A <- confint(mr1)
+  tmp1B <- confint(mr1,level=0.5)
+  tmp1C <- confint(mr1,conf.level=0.5)
+  expect_equal(colnames(tmp1B),c("50% LCI","50% UCI"))
+  expect_equal(colnames(tmp1C),c("50% LCI","50% UCI"))
+  expect_identical(tmp1B,tmp1C)
+  expect_false(identical(tmp1A,tmp1B))
 })
 
 test_that("mrClosed() Single Census with subgroups output",{
@@ -299,6 +314,15 @@ test_that("mrClosed() Single Census with subgroups output",{
   expect_equal(ncol(tmp),2)
   expect_equal(colnames(tmp),c("95% LCI","95% UCI"))
   expect_equal(rownames(tmp),lbls)
+  
+  # confint levels and conf.levels, and labels
+  tmp1A <- confint(mr1)
+  tmp1B <- confint(mr1,level=0.5)
+  tmp1C <- confint(mr1,conf.level=0.5)
+  expect_equal(colnames(tmp1B),c("50% LCI","50% UCI"))
+  expect_equal(colnames(tmp1C),c("50% LCI","50% UCI"))
+  expect_identical(tmp1B,tmp1C)
+  expect_false(identical(tmp1A,tmp1B))
 })
 
 test_that("mrClosed() Schnabel output",{
@@ -339,6 +363,15 @@ test_that("mrClosed() Schnabel output",{
   expect_equal(nrow(tmp),1)
   expect_equal(ncol(tmp),2)
   expect_equal(colnames(tmp),c("95% LCI","95% UCI"))
+  
+  # confint levels and conf.levels, and labels
+  tmp1A <- confint(mr1)
+  tmp1B <- confint(mr1,level=0.5)
+  tmp1C <- confint(mr1,conf.level=0.5)
+  expect_equal(colnames(tmp1B),c("50% LCI","50% UCI"))
+  expect_equal(colnames(tmp1C),c("50% LCI","50% UCI"))
+  expect_identical(tmp1B,tmp1C)
+  expect_false(identical(tmp1A,tmp1B))
 })
 
 test_that("mrClosed() Schnabel with capHistSum() output",{
@@ -375,6 +408,15 @@ test_that("mrClosed() Schnabel with capHistSum() output",{
   expect_equal(nrow(tmp),1)
   expect_equal(ncol(tmp),2)
   expect_equal(colnames(tmp),c("95% LCI","95% UCI"))
+  
+  # confint levels and conf.levels, and labels
+  tmp1A <- confint(mr1)
+  tmp1B <- confint(mr1,level=0.5)
+  tmp1C <- confint(mr1,conf.level=0.5)
+  expect_equal(colnames(tmp1B),c("50% LCI","50% UCI"))
+  expect_equal(colnames(tmp1C),c("50% LCI","50% UCI"))
+  expect_identical(tmp1B,tmp1C)
+  expect_false(identical(tmp1A,tmp1B))
 })
 
 test_that("mrClosed() Schumacher-Eschmeyer output",{
@@ -396,6 +438,15 @@ test_that("mrClosed() Schumacher-Eschmeyer output",{
   expect_equal(nrow(tmp),1)
   expect_equal(ncol(tmp),2)
   expect_equal(colnames(tmp),c("95% LCI","95% UCI"))
+  
+  # confint levels and conf.levels, and labels
+  tmp1A <- confint(mr1)
+  tmp1B <- confint(mr1,level=0.5)
+  tmp1C <- confint(mr1,conf.level=0.5)
+  expect_equal(colnames(tmp1B),c("50% LCI","50% UCI"))
+  expect_equal(colnames(tmp1C),c("50% LCI","50% UCI"))
+  expect_identical(tmp1B,tmp1C)
+  expect_false(identical(tmp1A,tmp1B))
 })
 
 test_that("mrClosed() Schumacher-Eschmeyer capHistSum() output",{
@@ -418,6 +469,15 @@ test_that("mrClosed() Schumacher-Eschmeyer capHistSum() output",{
   expect_equal(nrow(tmp),1)
   expect_equal(ncol(tmp),2)
   expect_equal(colnames(tmp),c("95% LCI","95% UCI"))
+  
+  # confint levels and conf.levels, and labels
+  tmp1A <- confint(mr1)
+  tmp1B <- confint(mr1,level=0.5)
+  tmp1C <- confint(mr1,conf.level=0.5)
+  expect_equal(colnames(tmp1B),c("50% LCI","50% UCI"))
+  expect_equal(colnames(tmp1C),c("50% LCI","50% UCI"))
+  expect_identical(tmp1B,tmp1C)
+  expect_false(identical(tmp1A,tmp1B))
 })
 
 

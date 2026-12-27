@@ -300,7 +300,7 @@ coef.depletion <- function(object,parm=c("all","both","No","q","lm"),as.df=FALSE
 #' @rdname depletion
 #' @export
 confint.depletion <- function(object,parm=c("all","both","No","q","lm"),
-                              level=conf.level,conf.level=0.95,
+                              level=0.95,conf.level=level,
                               incl.est=FALSE,as.df=FALSE,...) {
   parm <- match.arg(parm)
   ## Check on conf.level

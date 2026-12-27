@@ -282,7 +282,7 @@ coef.chapmanRobson <- function(object,parm=c("all","both","Z","S"),as.df=FALSE,.
 #' @rdname chapmanRobson
 #' @export
 confint.chapmanRobson <- function(object,parm=c("all","both","S","Z"),
-                                  level=conf.level,conf.level=0.95,
+                                  level=0.95,conf.level=level,
                                   as.df=FALSE,incl.est=FALSE,...) {
   parm <- match.arg(parm)
   ## Check on conf.level

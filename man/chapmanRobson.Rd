@@ -41,8 +41,8 @@ chapmanRobson(x, ...)
 \method{confint}{chapmanRobson}(
   object,
   parm = c("all", "both", "S", "Z"),
-  level = conf.level,
-  conf.level = 0.95,
+  level = 0.95,
+  conf.level = level,
   as.df = FALSE,
   incl.est = FALSE,
   ...

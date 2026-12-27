@@ -61,7 +61,6 @@ ex6 <- with(BlueCrab,depletion(catch,effort,method="DeLury",Ricker.mod=TRUE))
 cf6 <- summary(ex6)
 ci6 <- confint(ex6)
 
-
 # Omand's SMB data
 # fishmethod Leslie
 fishmethods::deplet(catch=SMBassLS$catch,effort=SMBassLS$effort,method="l")
@@ -146,6 +145,12 @@ test_that("depletion() messages",{
                "must be between 0 and 1")
   expect_error(confint(ex1,conf.level="R"),
                "must be numeric")
+  expect_error(confint(ex1,level=0),
+               "must be between 0 and 1")
+  expect_error(confint(ex1,level=1),
+               "must be between 0 and 1")
+  expect_error(confint(ex1,level="R"),
+               "must be numeric")
 })
 
 
@@ -225,6 +230,14 @@ test_that("depletion() output types",{
   expect_equal(ncol(l1A),4)
   expect_equal(nrow(l1A),1)
   expect_equal(names(l1A),c("(Intercept)_LCI","(Intercept)_UCI","K_LCI","K_UCI"))
+  # confint levels and conf.levels, and labels
+  l1A1 <- confint(l1)
+  l1A2 <- confint(l1,level=0.5)
+  l1A3 <- confint(l1,conf.level=0.5)
+  expect_equal(colnames(l1A2),c("50% LCI","50% UCI"))
+  expect_equal(colnames(l1A3),c("50% LCI","50% UCI"))
+  expect_identical(l1A2,l1A3)
+  expect_false(identical(l1A1,l1A2))
   # confint()s with incl.est=TRUE
   l1A <- confint(l1,incl.est=TRUE)
   expect_true(is.matrix(l1A))
@@ -263,6 +276,14 @@ test_that("depletion() output types",{
   expect_equal(nrow(l1A),1)
   expect_equal(names(l1A),c("(Intercept)","(Intercept)_LCI","(Intercept)_UCI",
                             "K","K_LCI","K_UCI"))
+  # confint levels and conf.levels, and labels
+  l1A1 <- confint(l1,incl.est=TRUE)
+  l1A2 <- confint(l1,incl.est=TRUE,level=0.5)
+  l1A3 <- confint(l1,incl.est=TRUE,conf.level=0.5)
+  expect_equal(colnames(l1A2),c("Est","50% LCI","50% UCI"))
+  expect_equal(colnames(l1A3),c("Est","50% LCI","50% UCI"))
+  expect_identical(l1A2,l1A3)
+  expect_false(identical(l1A1,l1A2))
   # summary()s
   l1A <- summary(l1)
   expect_true(is.matrix(l1A))

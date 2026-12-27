@@ -32,8 +32,8 @@ mrClosed(
 \method{confint}{mrClosed1}(
   object,
   parm = NULL,
-  level = conf.level,
-  conf.level = 0.95,
+  level = 0.95,
+  conf.level = level,
   digits = 0,
   type = c("suggested", "binomial", "hypergeometric", "normal", "Poisson"),
   bin.type = c("wilson", "exact", "asymptotic"),
@@ -48,8 +48,8 @@ mrClosed(
 \method{confint}{mrClosed2}(
   object,
   parm = NULL,
-  level = conf.level,
-  conf.level = 0.95,
+  level = 0.95,
+  conf.level = level,
   digits = 0,
   type = c("suggested", "normal", "Poisson"),
   poi.type = c("exact", "daly", "byar", "asymptotic"),
