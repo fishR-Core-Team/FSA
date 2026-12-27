@@ -118,3 +118,39 @@ test_that("addZeroCatch() validate results",{
   tmp <- xtabs(~sex+species+net,data=df5mod)
   expect_true(all(tmp==1))
 })
+
+test_that("addZeroCatch() returns complete multi-variable catches unchanged",{
+  fish <- expand.grid(net=1:2,species=c("BKT","LKT"),sex=c("m","f"))
+  fish$catch <- seq_len(nrow(fish))
+  expect_warning(out <- addZeroCatch(fish,"net",c("species","sex"),"catch"),
+                 "The original data.frame was returned")
+  expect_identical(out,fish)
+})
+
+test_that("addZeroCatch() keeps species labels and grouping columns intact",{
+  fish <- data.frame(net=1:2,eff=c(2,3),species=c("S. alba","S. rubra"),
+                     stage=ordered(c("juvenile","adult")),catch=c(4,2))
+  out <- addZeroCatch(fish,"net",c("species","stage"),"catch")
+  expect_identical(out[1:2,],fish)
+  expect_true(all(xtabs(~net+species+stage,data=out)==1))
+  expect_equal(out$catch[-(1:2)],rep(0,6))
+  expect_equal(out$eff,fish$eff[out$net])
+})
+
+test_that("addZeroCatch() distinguishes colons in different fields",{
+  fish <- data.frame(net=c("A:1","A","A:1"),species=c("B","B","1:B"),
+                     catch=c(1,2,3))
+  out <- addZeroCatch(fish,"net","species","catch")
+  expect_equal(nrow(out),4)
+  expect_equal(out$catch[out$net=="A" & out$species=="1:B"],0)
+})
+
+test_that("addZeroCatch() fills empty events and unobserved factor levels",{
+  fish <- data.frame(net=1:2,species=factor(c("BKT",NA),levels=c("BKT","LKT")),
+                     stage=c("adult",NA),catch=c(2,NA))
+  out <- addZeroCatch(fish,"net",c("species","stage"),"catch")
+  expect_identical(levels(out$species),levels(fish$species))
+  expect_true(all(xtabs(~net+species,data=out)==1))
+  expect_equal(out$catch[out$net==2],c(0,0))
+  expect_false(anyNA(out))
+})

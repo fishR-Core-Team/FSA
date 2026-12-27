@@ -129,43 +129,24 @@ addZeroCatch <- function(df,eventvar,specvar,zerovar,na.rm=TRUE) {
   if (!all(eventvar %in% dfnames)) STOP("Not all 'eventvar' found in 'df'.")
   if (!all(specvar %in% dfnames)) STOP("Not all 'specvar' found in 'df'.")
   if (!all(zerovar %in% dfnames)) STOP("Not all 'zerovar' found in 'df'.")
-  ## Handle multiple specvar variables
-  multSpec <- FALSE
-  if (length(specvar)>1) {
-    multSpec <- TRUE
-    # allow converting back to factors later if only two variables
-    if (length(specvar)==2) {
-      lvls1 <- lvls2 <- NULL
-      if (is.factor(df[,specvar[1]])) lvls1 <- levels(df[,specvar[1]])
-      if (is.factor(df[,specvar[2]])) lvls2 <- levels(df[,specvar[2]])
-    }
-    # keep the old names for later
-    ospecvar <- specvar
-    # combine the multiple variables into one
-    df$speccomb <- interaction(df[,specvar])
-    # remove the original variables
-    df <- df[,!names(df) %in% specvar]
-    # state the new name
-    specvar <- "speccomb"
-  }
-  ## get vectors of event and species names, catches to force
-  ##   each to be numeric if it was numeric in the original df
-  tmp <- table(df[,eventvar],df[,specvar])
-  events <- rownames(tmp)
-  if (is.numeric(df[,eventvar])) events <- as.numeric(events)
-  species <- colnames(tmp)
-  ## identify combos of events and species in df that need zeros
-  tmp <- expand.grid(events,species)
-  colnames(tmp) <- c(eventvar,specvar)
-  all.combos <- paste(tmp[,eventvar],tmp[,specvar],sep=":")
-  combos.in.df <- paste(df[,eventvar],df[,specvar],sep=":")
-  need0s <- tmp[!(all.combos %in% combos.in.df),]
+  ## Keep each grouping variable separate, including labels with punctuation.
+  groups <- c(eventvar,specvar)
+  empty <- which(table(df[groups])==0,arr.ind=TRUE)
   ## Catch if there are no need for zeros, send warning, return df
-  if (nrow(need0s)==0) {
+  if (nrow(empty)==0) {
     WARN("All 'eventvar' have all species in 'specvar'; thus, there are no ",
          "zeros to add. The original data.frame was returned.")
     df
   } else { ## Process because some zeros need to be added
+    ## Match each empty cell to its original values in table order.
+    need0s <- as.data.frame(empty)
+    for (j in seq_along(groups)) {
+      x <- df[[groups[j]]]
+      if (is.factor(x))
+        vals <- factor(levels(x),levels=levels(x),ordered=is.ordered(x))
+      else vals <- sort(unique(x))
+      need0s[[j]] <- vals[empty[,j]]
+    }
     ## creates vector of names not in eventvar, specvar, or zerovar
     ## these variables are just repeated for each zero that is added
     idvar <- names(df)[!names(df) %in% c(eventvar,specvar,zerovar)]
@@ -178,7 +159,7 @@ addZeroCatch <- function(df,eventvar,specvar,zerovar,na.rm=TRUE) {
       # prepare an empty data.frame to receive zeros
       newdf <- df[FALSE,]
       for (i in seq_len(nrow(need0s))) {
-        newrow <- data.frame(need0s[i,eventvar],need0s[i,specvar],zeros)
+        newrow <- data.frame(need0s[i,],zeros,row.names=NULL)
         newdf <- rbind(newdf,newrow)
       }    
     } else { # idvar is not empty
@@ -187,9 +168,9 @@ addZeroCatch <- function(df,eventvar,specvar,zerovar,na.rm=TRUE) {
       # prepare an empty data.frame to receive zeros
       newdf <- df[FALSE,]
       for (i in seq_len(nrow(need0s))) {
-        newrow <- data.frame(need0s[i,eventvar],need0s[i,specvar],
+        newrow <- data.frame(need0s[i,],
                              unique(df[df[,eventvar]==need0s[i,eventvar],
-                                       idvar]),zeros)
+                                       idvar]),zeros,row.names=NULL)
         newdf <- rbind(newdf,newrow)
       }
     }
@@ -197,25 +178,6 @@ addZeroCatch <- function(df,eventvar,specvar,zerovar,na.rm=TRUE) {
     names(newdf) <- names(df)
     ## combine new zero rows with original rows
     df <- rbind(df,newdf)
-    ## If original specvar contained multiple variables then we
-    ##   need to split back out to the original variables
-    ##   delete the speccomb variable
-    ##   if only two specvar then potentially change back to factors
-    ##     with the original levels.
-    if (multSpec) {
-      specvar <- ospecvar
-      df <- cbind(df,do.call(rbind,lapply(strsplit(as.character(df$speccomb),
-                                                   "\\."),rbind)))
-      names(df)[(ncol(df)-(length(ospecvar)-1)):ncol(df)] <- specvar
-      df <- df[,!names(df)=="speccomb"]
-      if (length(specvar)==2) {
-        if (!is.null(lvls1))
-          df[,specvar[1]] <- factor(df[,specvar[1]],levels=lvls1)
-        if (!is.null(lvls2))
-          df[,specvar[2]] <- factor(df[,specvar[2]],levels=lvls2)
-      }
-
-    }
     ## remove NAs in specvar if they exist
     if (na.rm) df <- df[stats::complete.cases(df[,specvar]),]
     ## puts the order of the variables back to the original order
