@@ -154,3 +154,12 @@ test_that("addZeroCatch() fills empty events and unobserved factor levels",{
   expect_equal(out$catch[out$net==2],c(0,0))
   expect_false(anyNA(out))
 })
+
+test_that("addZeroCatch() keeps distinct survey IDs with identical printed labels",{
+  fish <- data.frame(net=2026122600000000+1:3,species=c("BKT","LKT","RBT"),
+                     catch=c(3,4,5))
+  out <- addZeroCatch(fish,"net","species","catch")
+  expect_equal(nrow(out),9)
+  expect_equal(tabulate(match(out$net,fish$net)),c(3,3,3))
+  expect_equal(out$catch[-(1:3)],rep(0,6))
+})

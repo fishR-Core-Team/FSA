@@ -129,24 +129,24 @@ addZeroCatch <- function(df,eventvar,specvar,zerovar,na.rm=TRUE) {
   if (!all(eventvar %in% dfnames)) STOP("Not all 'eventvar' found in 'df'.")
   if (!all(specvar %in% dfnames)) STOP("Not all 'specvar' found in 'df'.")
   if (!all(zerovar %in% dfnames)) STOP("Not all 'zerovar' found in 'df'.")
-  ## Keep each grouping variable separate, including labels with punctuation.
-  groups <- c(eventvar,specvar)
-  empty <- which(table(df[groups])==0,arr.ind=TRUE)
+  ## Keep the original labels, types, and unused factor levels.
+  groups <- df[c(eventvar,specvar)]
+  values <- lapply(groups,function(x) {
+    if (is.factor(x)) factor(levels(x),levels=levels(x),ordered=is.ordered(x))
+    else sort(unique(x))
+  })
+  ## Count by position so punctuation and rounded numeric labels cannot
+  ## combine different groups.
+  codes <- Map(function(x,v) factor(match(x,v),levels=seq_along(v)),groups,values)
+  empty <- which(table(codes)==0,arr.ind=TRUE)
   ## Catch if there are no need for zeros, send warning, return df
   if (nrow(empty)==0) {
     WARN("All 'eventvar' have all species in 'specvar'; thus, there are no ",
          "zeros to add. The original data.frame was returned.")
     df
   } else { ## Process because some zeros need to be added
-    ## Match each empty cell to its original values in table order.
     need0s <- as.data.frame(empty)
-    for (j in seq_along(groups)) {
-      x <- df[[groups[j]]]
-      if (is.factor(x))
-        vals <- factor(levels(x),levels=levels(x),ordered=is.ordered(x))
-      else vals <- sort(unique(x))
-      need0s[[j]] <- vals[empty[,j]]
-    }
+    for (j in seq_along(values)) need0s[[j]] <- values[[j]][empty[,j]]
     ## creates vector of names not in eventvar, specvar, or zerovar
     ## these variables are just repeated for each zero that is added
     idvar <- names(df)[!names(df) %in% c(eventvar,specvar,zerovar)]
