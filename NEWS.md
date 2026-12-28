@@ -6,6 +6,7 @@
 * `confint.mrClosed1()`: Fixed same as described for `confint.CatchCurve()`.
 * `confint.mrClosed2()`: Fixed same as described for `confint.CatchCurve()`.
 * `confint.nlsBoot()`: Fixed same as described for `confint.boot()`.
+* `mrClosed()`: Modified. Added warnings if there are no recaptures for the single-census methods.
 * `predict.boot()`: Added `level=` argument to match other `predict()` generics. Made sure it worked with `conf.level=` as described for `confint.boot()`.
 * `predict.nlsBoot()`: Fixed same as described for `predict.boot()`.
 

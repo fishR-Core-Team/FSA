@@ -220,7 +220,12 @@ iMRCSingle <- function(M,n,m,method,labels) {
     if (length(n)==1) STOP("Can't have more recaptures (m) then total individuals (n).")
     else STOP("Row ",which((n-m)<0),
               " has more recaptures (m) then total individuals (n).")
-  } 
+  }
+  # Warn if there are no recaptures
+  if (any(m==0)) {
+    if (length(n)==1) WARN("No recaptures (m) were observed; N cannot be estimated.")
+    else WARN("Row ",which(m==0)," has no recaptures (m); N cannot be estimated.")
+  }
   # If no labels then assign letters, if labels then make sure size is correct
   if (is.null(labels)) {
     if (length(M)>1) labels <- LETTERS[seq_along(M)]

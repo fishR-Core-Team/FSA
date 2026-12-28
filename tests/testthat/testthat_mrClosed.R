@@ -37,6 +37,9 @@ test_that("mrClosed() Single Census messages",{
                "Can't have more recaptures")
   expect_error(mrClosed(c(346,346),c(184,184),c(49,200)),
                "has more recaptures")
+  ## m==0 so that N cannot be estimated
+  expect_warning(mrClosed(10,5,0),
+                 "No recaptures \\(m\\) were observed")
   ## using capHistSum() but trying to provide other values
   ch1 <- capHistSum(BluegillJL)
   expect_warning(mrClosed(ch1,n=90),
@@ -98,7 +101,7 @@ test_that("mrClosed Multiple Census errors and warnings",{
   expect_warning(mrClosed(n=n1,m=m1x,M=M1x,method="Schnabel"),
                  "'M' was ignored")
   ## confint problems
-  mr1 <- mrClosed(M1,n1,m1)
+  mr1 <-  suppressWarnings(mrClosed(M1,n1,m1))
   expect_error(confint(mr1,conf.level=0),
                "must be between 0 and 1")
   expect_error(confint(mr1,conf.level=1),
