@@ -151,7 +151,7 @@ test_that("psdCalc() messages",{
                "There are no Gablehouse lengths in 'PSDlit'")
   psdCalc(~len,data=df,species="Brown Trout",group="lotic") %>%
     expect_warning("some CI coverage may be lower") %>%
-    expect_no_failure()
+    expect_success()
   
   #===== data.frame issues
   #-----  restrict data.frame to no fish
