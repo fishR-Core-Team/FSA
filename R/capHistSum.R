@@ -75,21 +75,27 @@ capHistSum <- function(df,cols2use=NULL,cols2ignore=NULL) {
   ch <- iHndlCols2UseIgnore(df,cols2use,cols2ignore)
   # Number of samples
   k <- dim(ch)[2]
-  # Capture history frequencies
+  # Capture history frequencies by unique 0-1 codes
   res1 <- iSumCH(ch)
+  # Capture history summary counts (M, m, n, etc.)
+  res2 <- iSumCHnum(ch,k)
   if (k==2) {
-    d <- list(caphist=res1,sum=iSumCHnumPetersen(res1))
+    # extract two sample summary counts (M,n,m)
+    tmp <- res2[2,c("M","n","m")]
+    # remove "erroneous" rowname of 2
+    rownames(tmp) <- NULL
+    # return raw 0-1 frequencies, and two sample summary counts as list
+    d <- list(caphist=res1,sum=tmp)
   } else {
-    # Construct schnabel summary from marked & unmarked
-    res2.schnabel <- iSumCHnumSchnabel(ch,k)
     # Construct jolly bottom method B table from marked & unmarked
     res2.jolly <- iMethodBBot(ch,k)
     # Construct jolly top method B table
     res3 <- iMethodBTop(ch,k)
     # Construct m-array table from top of methodB table
-    res4 <- iMarray(res3,res2.schnabel)
+    res4 <- iMarray(res3,res2)
     # Put together as a list
-    d <- list(caphist=res1,sum=res2.schnabel,methodB.top=res3,methodB.bot=res2.jolly,m.array=res4)
+    d <- list(caphist=res1,sum=res2,
+              methodB.top=res3,methodB.bot=res2.jolly,m.array=res4)
   }
   class(d) <- "CapHist"
   d
@@ -132,43 +138,23 @@ iSumCHnum <- function(ch,k) {
   }
   # Unmarked fish
   u <- n-m
-  # Return results as a data.frame
-  data.frame(n,m,u)
-}
-
-##############################################################
-## INTERNAL - 
-##############################################################
-iSumCHnumPetersen <- function(cht) {
-  df <- data.frame(M=cht["10"]+cht["11"],
-                   n=cht["01"]+cht["11"],
-                   m=cht["11"])
-  rownames(df) <- NULL
-  df
-}
-
-##############################################################
-## INTERNAL - Modify mark, recap, catch data to a Schnabel summary
-##############################################################
-iSumCHnumSchnabel <- function(ch,k) {
-  # Frequency of marked and unmarked fish in each sample
-  df <- iSumCHnum(ch,k)
   # Unmarked fish returned to the population after sample
-  R <- df$n
+  R <- n
   #   0 by default for last sample
   R[k] <- 0
   # Marked fish prior to sample
-  M <- c(0,cumsum(df$n-df$m)[seq_len(k-1)])
+  M <- c(0,cumsum(n-m)[seq_len(k-1)])
   # Number of fish seen for first time at i
   u <- iGetUi(ch)
   # Number of fish seen for lat time at i
   v <- iGetVi(ch)
   # Number of fish seen i times
   f <- iGetFi(ch)
-  # Return results as a data.frame
-  data.frame(n=df$n,m=df$m,R,M,u,v,f)
+  # Return results as a data.frame ... without unneeded rownames
+  tmp <- data.frame(n,m,R,M,u,v,f)
+  rownames(tmp) <- NULL
+  tmp
 }
-
 
 iGetFi <- function(chdf) {
   # as.vector to strip attributes
@@ -179,16 +165,12 @@ iGetVi <- function(chdf) {
   events <- ncol(chdf)
   vi <- numeric(events)
   for (i in seq_len(events)) {
-    if (i<(events-1)) {
+    if (i<events) {
       # captured in the ith event, get ch for all events after that
-      tmp1 <- chdf[chdf[,i]==1,(i+1):events]
+      tmp1 <- chdf[chdf[,i]==1,(i+1):events,drop=FALSE]
       # If rowSums==0 then it was not captured again
       tmpv <- table(rowSums(tmp1))
       vi[i] <- ifelse(any(names(tmpv)=="0"),tmpv["0"],0)
-    } else if (i==(events-1)) {
-      # handle second to last event which produces a vector (can't use rowSums)
-      tmp1 <- chdf[chdf[,i]==1,events]
-      vi[i] <- length(tmp1)
     } else {
       # handle last event ... vi is just ni
       vi[i] <- sum(chdf[,i])
@@ -204,12 +186,9 @@ iGetUi <- function(chdf) {
     if (i==1) {
       # handle first event, ui=ni
       ui[i] <- sum(chdf[,i])
-    } else if (i==2) {
-      tmp1 <- chdf[chdf[,i]==1,seq_len(i-1)]
-      ui[i] <- length(tmp1)
     } else {
       # captured in ith event, get ch for all events before that
-      tmp1 <- chdf[chdf[,i]==1,seq_len(i-1)]
+      tmp1 <- chdf[chdf[,i]==1,seq_len(i-1),drop=FALSE]
       # if rowSums==0 then it was not captured previously
       tmpu <- table(rowSums(tmp1))
       ui[i] <- ifelse(any(names(tmpu)=="0"),tmpu["0"],0)
